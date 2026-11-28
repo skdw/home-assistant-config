@@ -19,11 +19,17 @@ cards:
           - entity: sensor.iphone_kamil_distance
           - entity: !secret sensor_bus
         state_color: true
-      - graph: line
-        type: sensor
-        detail: 1
-        entity: sensor.iphone_kamil_steps
-        hours_to_show: 72
+      - type: statistics-graph
+        entities:
+          - sensor.iphone_kamil_steps
+        days_to_show: 7
+        period: day
+        chart_type: bar
+        stat_types:
+          - change
+        hide_legend: true
+        logarithmic_scale: false
+        energy_date_selection: false
       - type: weather-forecast
         entity: weather.forecast_home
         show_forecast: true
@@ -50,6 +56,13 @@ cards:
     columns: 1
     cards:
       - !include 'card_grid_media.yaml'
+      - type: tile
+        entity: select.lights_scene
+        hide_state: true
+        vertical: false
+        features:
+          - type: select-options
+        features_position: inline
       - !include 'card_hstack_scenes.yaml'
       - !include 'card_curtains_simple.yaml'
       - !include 'card_curtains_detailed.yaml'
@@ -68,20 +81,19 @@ cards:
       - !include "card_hstack_router.yaml"
       - type: thermostat
         entity: climate.air_conditioner
+        show_current_as_primary: true
+        grid_options:
+          rows: 6
+          columns: full
         features:
           - type: climate-hvac-modes
-            hvac_modes:
-              - cool
-              - heat_cool
-              - dry
-              - heat
-              - 'off'
-          - style: dropdown
-            preset_modes:
-              - windFree
-              - wind 
-            type: climate-preset-modes
-        name: ' '
+          - type: climate-fan-modes
+            style: dropdown
+          - type: climate-preset-modes
+            style: dropdown
+          - type: climate-swing-modes
+            style: dropdown
+        name: ''
       - title: Energy
         type: energy-devices-detail-graph
       - !include "card_hstack_energy_co2.yaml"

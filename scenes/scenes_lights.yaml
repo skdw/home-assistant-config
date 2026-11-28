@@ -97,6 +97,14 @@
       brightness: 200
     light.living_room_desk_ambilight:
       state: 'off'
+    light.top_strip:
+      state: 'on'
+      brightness: 100
+      color_temp_kelvin: 4500
+    light.living_room_sofa:
+      state: 'on'
+      brightness: 200
+      color_temp_kelvin: 4500
 - id: 'yaml_lights_cooking'
   name: Cooking
   icon: 'mdi:chef-hat'
