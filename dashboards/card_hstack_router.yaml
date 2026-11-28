@@ -1,10 +1,22 @@
 type: horizontal-stack
 cards:
-  - graph: line
-    type: sensor
-    detail: 1
-    entity: sensor.orange_funbox_6_download_speed
-  - graph: line
-    type: sensor
-    detail: 1
-    entity: sensor.orange_funbox_6_upload_speed
+  - type: tile
+    entity: sensor.funbox6_fiber_rx
+    name:
+      type: entity
+    vertical: false
+    features:
+      - type: trend-graph
+        hours_to_show: 1
+        detail: true
+    features_position: inline
+  - type: tile
+    entity: sensor.funbox6_fiber_tx
+    name:
+      type: entity
+    vertical: false
+    features:
+      - type: trend-graph
+        hours_to_show: 1
+        detail: true
+    features_position: inline
