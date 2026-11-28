@@ -1,0 +1,21 @@
+remote_menu_publish:
+  alias: "YAML IR remote menu - publish message"
+  description: "Publishes a message to IR remote menu"
+  fields:
+    topic:
+      description: "Remote menu message topic"
+      example: "text/1"
+    payload:
+      description: "Remote menu message payload"
+      example: "Power ON"
+  mode: parallel
+  max: 50
+  sequence:
+  - action: mqtt.publish
+    metadata: {}
+    data:
+      evaluate_payload: false
+      qos: "1"
+      retain: false
+      topic: "homeassistant/remote_menu/{{ topic }}"
+      payload: "{{ payload }}"

@@ -16,11 +16,7 @@
       entity_id: sensor.remote_menu_line_5
   conditions: []
   actions:
-    - action: mqtt.publish
-      metadata: {}
+    - action: script.remote_menu_publish
       data:
-        evaluate_payload: false
-        qos: "1"
-        retain: false
-        topic: homeassistant/remote_menu/line_{{ trigger.id }}
+        topic: text/{{ trigger.id }}
         payload: "{{ trigger.to_state.state }}"
