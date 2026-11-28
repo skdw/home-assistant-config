@@ -3,10 +3,12 @@
 - name: BBC World
   url: http://stream.live.vc.bbcmedia.co.uk/bbc_world_service
 - name: Radio Nowy Świat
-  url: https://go-audio.toya.net.pl/63214
+  url: http://192.168.1.2:8357/rns.mp3
+  icon: http://192.168.1.99:8123/local/radio/radio-nowy-swiat.jpg
 - name: Kol Chai Music Israel
   url: https://live.kcm.fm/livemusic
 - name: Radio 357
-  url: https://go-audio.toya.net.pl/63225
+  url: http://192.168.1.2:8357/radio357.aac
+  icon: http://192.168.1.99:8123/local/radio/radio357.jpg
 - name: NTS Radio
   url: https://stream-relay-geo.ntslive.net/stream

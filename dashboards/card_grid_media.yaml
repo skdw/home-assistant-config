@@ -17,37 +17,32 @@ cards:
         entity: media_player.chromecast_google_tv
         state_color: true
       - type: entity
-        entity: switch.projector
+        entity: media_player.projector
         state_color: true
-  - type: conditional
-    conditions:
-      - condition: state
-        entity: media_player.pioneer
-        state: 'off'
-    card:
-      type: tile
-      entity: media_player.pioneer
-      vertical: false
-      show_entity_picture: true
-      icon_tap_action:
-        action: toggle
-  - type: conditional
-    conditions:
-      - condition: state
-        entity: media_player.pioneer
-        state_not: 'off'
-    card:
-      type: tile
-      entity: media_player.pioneer
-      vertical: false
-      show_entity_picture: true
-      features:
-        - type: media-player-volume-slider
-      state_content:
-        - state
-        - volume_level
-      icon_tap_action:
-        action: toggle
+  - type: tile
+    entity: media_player.pioneer
+    show_entity_picture: true
+    hide_state: false
+    state_content:
+      - volume_level
+      - media_title
+      - media_album_name
+      - media_artist
+    vertical: false
+    features:
+      - type: media-player-playback
+        hide_disabled_controls: false
+        controls:
+          - power
+          - media_previous_track
+          - media_play_pause
+          - media_next_track
+          - shuffle
+          - repeat
+      - type: media-player-source
+      - type: media-player-sound-mode
+      - type: media-player-volume-slider
+    features_position: bottom
   - type: conditional
     conditions:
       - condition: state
@@ -60,19 +55,8 @@ cards:
           conditions:
             - entity: media_player.pioneer
               state_not: 'off'
-          row:
-            entity: input_select.pioneer_source
-        - type: conditional
-          conditions:
             - entity: media_player.pioneer
-              state_not: 'off'
-          row:
-            entity: input_select.sound_mode
-        - type: conditional
-          conditions:
-            - entity: media_player.pioneer
-              state_not: 'off'
-            - entity: input_select.pioneer_source
+              attribute: source
               state: Radio FM
           row:
             entity: input_select.radio_fm
@@ -80,7 +64,8 @@ cards:
           conditions:
             - entity: media_player.pioneer
               state_not: 'off'
-            - entity: input_select.pioneer_source
+            - entity: media_player.pioneer
+              attribute: source
               state: Network
           row:
             entity: input_select.media_radio_net
@@ -90,7 +75,8 @@ cards:
               state_not: 'off'
             - entity: sensor.media_title
               state_not: unknown
-            - entity: input_select.pioneer_source
+            - entity: media_player.pioneer
+              attribute: source
               state_not: Radio FM
           row:
             entity: sensor.media_title
@@ -102,7 +88,8 @@ cards:
               state_not: 'off'
             - entity: sensor.media_album
               state_not: unknown
-            - entity: input_select.pioneer_source
+            - entity: media_player.pioneer
+              attribute: source
               state_not: Radio FM
           row:
             entity: sensor.media_album
@@ -112,7 +99,8 @@ cards:
               state_not: 'off'
             - entity: sensor.media_artist
               state_not: unknown
-            - entity: input_select.pioneer_source
+            - entity: media_player.pioneer
+              attribute: source
               state_not: Radio FM
           row:
             entity: sensor.media_artist
@@ -122,7 +110,8 @@ cards:
               state_not: 'off'
             - entity: sensor.media_source
               state_not: unknown
-            - entity: input_select.pioneer_source
+            - entity: media_player.pioneer
+              attribute: source
               state_not: Radio FM
           row:
             entity: sensor.media_source

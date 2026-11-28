@@ -77,7 +77,7 @@ elements:
       '--state-media_player-active-color': 'var(--white-color)'
       '--state-icon-color': 'var(--picture-map-icon-inactive-color-onblack)'
   - type: state-icon
-    entity: switch.projector
+    entity: media_player.projector
     style:
       top: 61%
       left: 81%
@@ -88,7 +88,8 @@ elements:
         state: 'on'
     elements:
       - type: state-label
-        entity: input_select.pioneer_source
+        entity: media_player.pioneer_onkyo
+        attribute: source
         style:
           top: 67%
           left: 65%
