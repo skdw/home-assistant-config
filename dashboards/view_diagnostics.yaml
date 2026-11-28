@@ -111,11 +111,18 @@ sections:
     cards:
       - type: heading
         heading_style: subtitle
+        heading: Home switches
+      - type: gauge
+        entity: counter.switches_enabled
+        needle: true
+        min: 0
+        max: 20
+      - type: heading
+        heading_style: subtitle
         heading: Batteries devices
       - type: entities
         entities:
           - entity: sensor.iphone_kamil_battery_level
-          - entity: sensor.iphone_kamil_watch_battery
   - type: grid
     cards:
       - type: heading
@@ -139,8 +146,8 @@ sections:
           - entity: sensor.kitchen_leakage_battery
           - entity: sensor.hall_entrance_battery
           - entity: sensor.hall_wardrobe_door_battery
+          - entity: sensor.bedroom_window_battery
           - entity: sensor.balcony_leakage_battery
-          # - entity: sensor.hall_wardrobe_remote_battery
   - type: grid
     cards:
       - type: heading

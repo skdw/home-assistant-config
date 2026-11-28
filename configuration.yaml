@@ -20,6 +20,9 @@ lovelace:
       icon: mdi:view-compact
       show_in_sidebar: true
       filename: dashboards/skynet_mobile.yaml
+  resources:
+    - url: /local/community/Helios/helios.js
+      type: module
 
 # Text-to-speech
 tts:

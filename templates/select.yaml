@@ -1,0 +1,41 @@
+- select:
+  - name: "Lights Scene"
+    unique_id: lights_scene
+    variables:
+      scenes:
+        "On": scene.lights_on
+        "Focus": scene.lights_focus
+        "Webinar": scene.lights_webinar
+        "Cooking": scene.lights_cooking
+        "Dinner": scene.lights_dinner
+        "Evening": scene.lights_evening
+        "Off": scene.lights_off
+        "Off in Bedroom": scene.lights_off_in_bedroom
+    icon: >
+      {% set current = this.state if this is defined else '' %}
+      {% set icons = {
+        'On': 'mdi:lightbulb-group',
+        'Focus': 'mdi:desk-lamp',
+        'Webinar': 'mdi:monitor-account',
+        'Cooking': 'mdi:chef-hat',
+        'Dinner': 'mdi:silverware-fork-knife',
+        'Evening': 'mdi:weather-night',
+        'Off': 'mdi:lightbulb-group-off',
+        'Off in Bedroom': 'mdi:bed-clock'
+      } %}
+      {{ icons.get(current, 'mdi:palette') }}
+    options: "{{ scenes.keys() | list }}"
+    state: >
+      {% set ns = namespace(latest_ts=0, current=none) %}
+      {% for label, entity_id in scenes.items() %}
+        {% set ts = states(entity_id) | as_timestamp(0) %}
+        {% if ts > ns.latest_ts %}
+          {% set ns.latest_ts = ts %}
+          {% set ns.current = label %}
+        {% endif %}
+      {% endfor %}
+      {{ ns.current }}
+    select_option:
+      - action: scene.turn_on
+        target:
+          entity_id: "{{ scenes[option] }}"

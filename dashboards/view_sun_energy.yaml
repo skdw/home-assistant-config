@@ -8,26 +8,15 @@ dense_section_placement: false
 sections:
   - type: grid
     cards:
-    - type: heading
-      heading: Curtains
-      heading_style: title
-      icon: mdi:curtains
-    - !include "card_curtains_simple.yaml"
-    - !include "card_curtains_detailed.yaml"
-  - type: grid
-    cards:
-    - type: heading
-      heading: Energy
-      heading_style: title
-      icon: mdi:lightning-bolt
-    - type: tile
-      entity: input_number.energy_grid_consumption
-      vertical: false
-      features_position: bottom
-      grid_options:
-        columns: 12
-        rows: 1
-    - !include "card_hstack_energy_co2.yaml"
+    - type: picture-entity
+      entity: camera.imgw_radar_warszawa_odbiciowosc_cmax
+      camera_image: camera.imgw_radar_warszawa_odbiciowosc_cmax
+    - type: picture-entity
+      entity: camera.imgw_radar_warszawa_opady_sri
+      camera_image: camera.imgw_radar_warszawa_opady_sri
+    - type: picture-entity
+      entity: camera.imgw_radar_warszawa_zachmurzenie_ir
+      camera_image: camera.imgw_radar_warszawa_zachmurzenie_ir
   - type: grid
     cards:
       - type: heading
@@ -46,3 +35,25 @@ sections:
         features_position: inline
         features:
           - type: trend-graph
+      - type: custom:helios-card
+        cache-id: cmw89qzc4g5hfov
+  - type: grid
+    cards:
+    - type: heading
+      heading: Curtains
+      heading_style: title
+      icon: mdi:curtains
+    - !include "card_curtains_simple.yaml"
+    - !include "card_curtains_detailed.yaml"
+    - type: heading
+      heading: Energy
+      heading_style: title
+      icon: mdi:lightning-bolt
+    - type: tile
+      entity: input_number.energy_grid_consumption
+      vertical: false
+      features_position: bottom
+      grid_options:
+        columns: 12
+        rows: 1
+    - !include "card_hstack_energy_co2.yaml"
