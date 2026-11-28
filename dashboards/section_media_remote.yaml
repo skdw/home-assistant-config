@@ -71,5 +71,10 @@ cards:
     heading_style: title
   - type: markdown
     content: |-
-      ## {{ states('sensor.remote_menu_line_1') }}
-      ## {{ states('sensor.remote_menu_line_2') }}
+      ```
+      {{ states('sensor.remote_menu_line_1') }}
+      {{ states('sensor.remote_menu_line_2') }}
+      {{ states('sensor.remote_menu_line_3') }}
+      {{ states('sensor.remote_menu_line_4') }}
+      {{ states('sensor.remote_menu_line_5') }}
+      ```

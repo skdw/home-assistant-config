@@ -9,7 +9,9 @@
       state: >
         {% set src = state_attr('media_player.pioneer_onkyo', 'source') %}
         {% set dlna_src = state_attr('media_player.pioneer_dlna', 'media_content_id') %}
-        {% if (src == "Network" and dlna_src == "spotify://") %}  {{ "Spotify" }}
+        {% set media_channel = state_attr('media_player.pioneer_onkyo', 'media_channel') %}
+        {% if (src == "Network" and media_channel is not none) %}   {{ media_channel }}
+        {% elif (src == "Network" and dlna_src == "spotify://") %}  {{ "Spotify" }}
         {% elif (src == "Network" and dlna_src == "airplay://") %}  {{ "Airplay" }}
         {% elif (src == "Network" and dlna_src in radio_net_stations_urls) %}
           {{ radio_net_stations | selectattr('url', 'eq', dlna_src) | map(attribute='name') | first }}
@@ -26,6 +28,10 @@
         {% set src = state_attr('media_player.pioneer_onkyo', 'source') %}
         {% if (src == "Google TV" and state_attr('media_player.chromecast_google_tv', 'media_title') is not none) %}
           {{ state_attr('media_player.chromecast_google_tv', 'media_title') }}
+        {% elif (src == "Google TV" and has_value('media_player.chromecast_jellyfin')) %}
+          {{ state_attr('media_player.chromecast_jellyfin', 'media_title') }}
+        {% elif (src == "Google TV") %}
+          {{ "" }}
         {% elif(src == "Radio FM") %}
           {{ states('input_select.radio_fm') }}
         {% else %} {{ state_attr('media_player.pioneer_onkyo', 'media_title') }}
@@ -37,6 +43,10 @@
         {% set src = state_attr('media_player.pioneer_onkyo', 'source') %}
         {% if (src == "Google TV" and state_attr('media_player.chromecast_google_tv', 'media_album_name') is not none) %}
           {{ state_attr('media_player.chromecast_google_tv', 'media_album_name') }}
+        {% elif (src == "Google TV" and has_value('media_player.chromecast_jellyfin')) %}
+          {{ state_attr('media_player.chromecast_jellyfin', 'media_series_title') }}
+        {% elif (src == "Google TV") %}
+          {{ "" }}
         {% else %} {{ state_attr('media_player.pioneer_onkyo', 'media_album_name') }}
         {% endif %}
     - name: "Media artist"
@@ -46,7 +56,18 @@
         {% set src = state_attr('media_player.pioneer_onkyo', 'source') %}
         {% if (src == "Google TV" and state_attr('media_player.chromecast_google_tv', 'media_artist') is not none) %}
           {{ state_attr('media_player.chromecast_google_tv', 'media_artist') }}
+        {% elif (src == "Google TV") %}
+          {{ "" }}
         {% else %} {{ state_attr('media_player.pioneer_onkyo', 'media_artist') }}
+        {% endif %}
+    - name: "Media entity picture"
+      unique_id: "media_entity_picture"
+      icon: "mdi:music"
+      state: >
+        {% set src = state_attr('media_player.pioneer_onkyo', 'source') %}
+        {% if (src == "Google TV" and has_value('media_player.chromecast_jellyfin')) %}
+          {{ state_attr('media_player.chromecast_jellyfin', 'entity_picture') }}
+        {% else %} {{ state_attr('media_player.pioneer_onkyo', 'entity_picture') }}
         {% endif %}
     - name: "Volume Pioneer"
       unit_of_measurement: "dB"
@@ -117,11 +138,6 @@
     icon: 'mdi:human'
     state: >
       {{ states('counter.switches_enabled') | int > 0 }}
-  - name: "PC is active"
-    unique_id: "pc_is_active"
-    device_class: "power"
-    state: >
-      {{ states('binary_sensor.living_room_ping_pc') }}
   - name: "Shower"
     unique_id: "shower"
     device_class: "occupancy"
@@ -135,18 +151,6 @@
         {{ this.state }}
       {% endif %}
 - switch:
-  - name: "PC"
-    unique_id: "pc"
-    icon: "mdi:desktop-tower"
-    state: "{{ is_state('binary_sensor.pc_is_active', 'on') }}"
-    turn_on:
-      action: button.press
-      target:
-        entity_id: button.wake_on_lan_pc
-      data: {}
-    turn_off:
-      action: shell_command.pc_hibernate
-      data: {}
   - name: "Projector"
     unique_id: "projector"
     state: "{{ is_state('binary_sensor.projector_power', 'on') }}"
@@ -217,6 +221,8 @@
       - input_number.remote_submenu_selection
       - sensor.volume_pioneer
       - sensor.media_title
+      - sensor.media_album
+      - sensor.media_artist
       - media_player.pioneer
     to: # ignore attribute changes
   variables:

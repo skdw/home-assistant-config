@@ -28,7 +28,14 @@
         entity_id: media_player.pioneer_dlna
       data:
         media_content_id: "{{ station['url'] }}"
-        media_content_type: audio/aac
+        media_content_type: music
+        extra:
+          title: "{{ station['name'] }}"
+          thumb: "{{ station['icon'] }}"
+          metadata:
+            upnp_class: object.item.audioItem.musicTrack
+            artist: "{{ station.get('artist', '') }}"
+            album: "{{ station.get('album', 'Live') }}"
 - id: "media-radio-net-select-return"
   alias: YAML Media - Radio NET selector reset to 'Other'
   mode: single

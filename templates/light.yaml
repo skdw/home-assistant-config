@@ -3,7 +3,7 @@
     name: Pioneer Volume
     icon: 'mdi:volume-high'
     state: >-
-      {% if is_state('media_player.pioneer_onkyo', 'on') %}
+      {% if is_state('media_player.pioneer_onkyo', ['on', 'playing', 'paused', 'idle']) %}
         {% if state_attr('media_player.pioneer_onkyo', 'is_volume_muted') %}
           off
         {% else %}
@@ -31,7 +31,7 @@
       data:
         volume_level: "{{ (brightness / 255 * 100)|int / 100 }}"
     level: >-
-      {% if is_state('media_player.pioneer_onkyo', 'on') %}
+      {% if is_state('media_player.pioneer_onkyo', ['on', 'playing', 'paused', 'idle']) %}
         {{ (state_attr('media_player.pioneer_onkyo', 'volume_level')|float * 255)|int }}
       {% else %}
         0
