@@ -146,9 +146,5 @@ shell_command:
   pc_win32: 'ssh -F /config/.ssh/config pc "wmic os get caption"'
   pc_hibernate: 'ssh -F /config/.ssh/config pc "schtasks /run /tn HibernatePC"'
 
-timer:
-  pc_countdown:
-    name: PC countdown until power OFF
-
 template: !include_dir_merge_list templates/
 
